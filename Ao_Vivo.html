@@ -13,6 +13,12 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Sego
 .hd h1{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:.01em;}
 .hd h1 em{font-style:normal;opacity:.62;}
 .hd .sub{font-family:var(--mono);font-size:.62rem;color:rgba(255,255,255,.72);}
+/* V_AVISO_ATRASO: faixa de alerta quando os dados param de atualizar */
+.tl-stale{display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:.82rem;font-weight:600;line-height:1.35;border-bottom:1px solid rgba(0,0,0,.08);}
+.tl-stale[hidden]{display:none;}
+.tl-stale.amarelo{background:#fff4d6;color:#6b4e00;}
+.tl-stale.vermelho{background:#fde2e1;color:#8a1414;}
+.tl-stale b{font-weight:800;}
 
 /* ── filtros ─────────────────────────────────────────────── */
 .fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:10px 18px;
@@ -121,6 +127,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Sego
   <h1>Timeline de <em>Atividades</em></h1>
   <span class="sub" id="tlSub"></span>
 </div>
+<div class="tl-stale" id="tlStale" role="alert" hidden></div>
 
 <div class="fbar">
   <div class="fg"><label>Período <span class="tl-auto-badge">AUTO</span></label><div class="ms" id="tlPerms"></div></div>
@@ -676,13 +683,50 @@ async function tlAtualizarAutomaticamente(){
       tlInit(true);
       console.info('[Ao Vivo Supabase] nova carga aplicada:',cargaDepois);
     }
+    tlChecarAtraso();
   }catch(err){
     console.warn('Atualização automática do Ao Vivo via Supabase falhou; mantendo última carga válida:',err);
   }
 }
 
+/* ── V_AVISO_ATRASO ───────────────────────────────────────────
+   Em 27/11/2026 o download do Spotfire parou e o painel ficou 4 dias
+   mostrando dados velhos sem nenhum aviso. Esta faixa compara a posição
+   dos dados (snapshotAt) com o relógio e avisa quem está olhando a tela.
+   Limites em minutos: ajuste aqui se necessário. */
+const TL_ATRASO_AMARELO_MIN=60;
+const TL_ATRASO_VERMELHO_MIN=180;
+
+function tlTextoAtraso(min){
+  if(min<60)return Math.round(min)+' min';
+  if(min<48*60){const h=Math.floor(min/60),m=Math.round(min%60);return h+' h'+(m?(' '+m+' min'):'');}
+  return Math.floor(min/1440)+' dias';
+}
+function tlChecarAtraso(){
+  const el=document.getElementById('tlStale');
+  if(!el)return;
+  const ref=TL_META&&(TL_META.snapshotAt||TL_META.generatedAt);
+  const dt=ref?new Date(ref):null;
+  if(!dt||Number.isNaN(dt.getTime())){
+    el.hidden=false;el.className='tl-stale vermelho';
+    el.innerHTML='⚠️ <span><b>Sem informação de horário dos dados.</b> Não dá para confirmar se o painel está atualizado.</span>';
+    return;
+  }
+  const min=(Date.now()-dt.getTime())/60000;
+  if(min<TL_ATRASO_AMARELO_MIN){el.hidden=true;return;}
+  const quando=dt.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const vermelho=min>=TL_ATRASO_VERMELHO_MIN;
+  el.hidden=false;
+  el.className='tl-stale '+(vermelho?'vermelho':'amarelo');
+  el.innerHTML=(vermelho?'⛔':'⚠️')+' <span><b>Dados desatualizados:</b> última posição às '+esc(quando)+
+    ' (há '+tlTextoAtraso(min)+'). '+
+    (vermelho?'O download do Spotfire provavelmente parou. Verifique o log em Auto_Ao_Vivo\\logs.'
+             :'A próxima atualização pode estar atrasada.')+'</span>';
+}
+
 window.addEventListener('resize',()=>{if(TL_DATA.length)tlDraw(tlFiltrados());});
-tlBootstrap();
+tlBootstrap().then(tlChecarAtraso);
+setInterval(tlChecarAtraso,60*1000);
 setInterval(tlAtualizarAutomaticamente,20*1000);
 setInterval(()=>tlAplicarPeriodoAutomatico(false),30*1000);
 </script>
