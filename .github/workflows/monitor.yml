@@ -28,6 +28,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             dados_emergencia/equipes_abertas.json
+            supabase_config.js
           sparse-checkout-cone-mode: false
 
       - name: Verificar atualizações
@@ -63,6 +64,23 @@ jobs:
           }
           LIMITE_EQUIPES_H = 6
           ARQ_EQUIPES = "dados_emergencia/equipes_abertas.json"
+          # Ao Vivo: não passa pelo GitHub (vai direto ao Supabase). Confere a
+          # posição dos dados (snapshotAt). Em 27/11/2026 ficou 4 dias parado sem aviso.
+          LIMITE_AO_VIVO_H = 3
+
+
+          def ao_vivo_posicao():
+              import urllib.request
+              cfg = open("supabase_config.js", encoding="utf-8").read()
+              url = re.search(r"url\s*:\s*['\"]([^'\"]+)", cfg).group(1)
+              chave = re.search(r"publishableKey\s*:\s*['\"]([^'\"]+)", cfg).group(1)
+              req = urllib.request.Request(
+                  url + "/rest/v1/ao_vivo_operacional?select=dados->>snapshotAt&id=eq.atual",
+                  headers={"apikey": chave},
+              )
+              linha = json.load(urllib.request.urlopen(req, timeout=30))[0]
+              valor = next(iter(linha.values()))
+              return datetime.fromisoformat(valor).replace(tzinfo=BRT)
 
 
           def agora():
@@ -128,6 +146,19 @@ jobs:
               linhas.append(f"| Equipes em atuação | {fmt(eq_dt)} | {h_eq:.1f} h | {LIMITE_EQUIPES_H} h | {'✅' if h_eq <= LIMITE_EQUIPES_H else '❌'} |")
               if sistema_vivo and h_eq > LIMITE_EQUIPES_H:
                   problemas.append(f"**Equipes em atuação** parado desde {fmt(eq_dt)} ({h_eq:.0f} h).")
+
+              try:
+                  av_dt = ao_vivo_posicao()
+              except Exception as exc:
+                  print(f"Aviso: não consegui ler o Ao Vivo no Supabase: {exc}")
+                  av_dt = None
+              h_av = horas(now, av_dt) if av_dt else 9999
+              linhas.append(f"| Ao Vivo (posição dos dados) | {fmt(av_dt)} | {h_av:.1f} h | {LIMITE_AO_VIVO_H} h | {'✅' if h_av <= LIMITE_AO_VIVO_H else '❌'} |")
+              if sistema_vivo and h_av > LIMITE_AO_VIVO_H:
+                  problemas.append(
+                      f"**Ao Vivo** com dados parados desde {fmt(av_dt)} ({h_av:.0f} h). "
+                      f"Provável falha no download do Spotfire: veja Auto_Ao_Vivo\\logs\\spotfire_*.log."
+                  )
 
               rel = [f"Verificação: {fmt(now)} (horário de Brasília)", "",
                      "| Rotina | Última publicação | Há | Limite | Situação |", "|---|---|---|---|---|", *linhas]
