@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-01T16:42:04",
+  "gerado_em": "2026-12-01T17:02:32",
   "versao": 12,
   "arquivos": {
     "callback": {
@@ -30,18 +30,18 @@
     },
     "reincidencia_oficial": {
       "arquivo": "reincidencia_oficial.json.gz",
-      "linhas": 5357,
-      "tamanho_bytes": 601950,
+      "linhas": 5358,
+      "tamanho_bytes": 601964,
       "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\BUSCA EXECUÇÃO\\plataforma_dados\\Base_Reincidencia_Plataforma.xlsx",
-      "fonte_modificada_em": "2026-12-01T16:30:41",
+      "fonte_modificada_em": "2026-12-01T17:02:15",
       "vinculadas_principal": 5357,
-      "sem_vinculo_principal": 0,
+      "sem_vinculo_principal": 1,
       "modo": "oficial_enriquecida"
     },
     "analise_grupo_causa": {
       "arquivo": "analise_grupo_causa.json.gz",
       "linhas": 28716,
-      "tamanho_bytes": 2305051,
+      "tamanho_bytes": 2305049,
       "metodologia": "grupo_causa_contextual_v4_consulta_incidencia_mestre",
       "fonte_mestre": "Base_Final_Incidencia / Consulta Incidência",
       "janela_reincidencia_dias": 30,
@@ -54,8 +54,8 @@
       "linhas_nova": 9829,
       "clientes_antiga": 13922,
       "clientes_nova": 5369,
-      "referencia_base_reincidencia_oficial": 5357,
-      "diferenca_antiga_vs_oficial": 23359,
+      "referencia_base_reincidencia_oficial": 5358,
+      "diferenca_antiga_vs_oficial": 23358,
       "ambiguas_sem_contexto": 110,
       "execucao_arquivos": [
         "base_fevereiro_20260630_182351.xlsx::Execução",
