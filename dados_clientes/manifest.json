@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-01T23:00:33",
+  "gerado_em": "2026-12-01T23:15:35",
   "versao": 12,
   "arquivos": {
     "callback": {
@@ -11,10 +11,10 @@
     },
     "validacao": {
       "arquivo": "validacao.json.gz",
-      "linhas": 55912,
-      "tamanho_bytes": 10210462,
+      "linhas": 55919,
+      "tamanho_bytes": 10212394,
       "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\Auto_Geonline\\processamento_validacao\\saida\\base_validacao_pos_atendimento.xlsx",
-      "fonte_modificada_em": "2026-12-01T22:10:43"
+      "fonte_modificada_em": "2026-12-01T23:10:45"
     },
     "reincidencia_principal": {
       "arquivo": "reincidencia_principal.json.gz",
