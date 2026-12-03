@@ -11903,21 +11903,35 @@ function redistributeCallbackQueueUntouched(){
     .map(a=>a.name)
     .sort((a,b)=>a.localeCompare(b,'pt-BR'));
 
+  // Carga já existente: casos com registro, ainda abertos, que ficam com o
+  // analista atual. Assim o total aberto de cada analista fica equilibrado.
+  const candidatoKeys=new Set(candidates.map(r=>r.__callbackKey));
+  const cargas=new Map(ativos.map(n=>[n,0]));
+  for(const row of S.callbackBase){
+    if(!callbackQueueEligible(row)||candidatoKeys.has(row.__callbackKey)||callbackIsFinalized(row))continue;
+    const nome=S.callbackAssignments[row.__callbackKey]||'';
+    if(cargas.has(nome))cargas.set(nome,cargas.get(nome)+1);
+  }
+
   candidates
     .sort((a,b)=>{
       const da=parseDateVal(a.__data)?.getTime()||0;
       const db=parseDateVal(b.__data)?.getTime()||0;
       return da-db || String(a.__callbackKey).localeCompare(String(b.__callbackKey));
     })
-    .forEach((row,i)=>{
-      S.callbackAssignments[row.__callbackKey]=ativos[i%ativos.length];
+    .forEach(row=>{
+      // Entrega cada incidência a quem está com a menor carteira aberta,
+      // contando os casos já trabalhados que continuam com o analista.
+      const alvo=ativos.slice().sort((a,b)=>cargas.get(a)-cargas.get(b)||a.localeCompare(b,'pt-BR'))[0];
+      S.callbackAssignments[row.__callbackKey]=alvo;
+      cargas.set(alvo,cargas.get(alvo)+1);
     });
 
   S.callbackLastDistribution=new Date();
   S.callbackVersion++;
   salvarCallbackOperacaoLocal();
   renderCallbackContingencia();
-  callbackToast(`${fmtNum(candidates.length)} incidência(s) sem registro redistribuída(s) igualmente entre ${fmtNum(ativos.length)} analista(s).`);
+  callbackToast(`${fmtNum(candidates.length)} incidência(s) sem registro redistribuída(s) entre ${fmtNum(ativos.length)} analista(s), equilibrando a carteira aberta.`);
 }
 function callbackFilterOptions(values,current,emptyLabel){
   return `<option value="">${emptyLabel}</option>${values.map(v=>`<option value="${esc(v)}" ${String(current)===String(v)?'selected':''}>${esc(v)}</option>`).join('')}`;
@@ -12047,7 +12061,7 @@ function renderCallbackContingencia(){
   <button class="cb-btn primary" id="cbDistribute">Distribuir carteira</button>
   <button class="cb-btn" id="cbRedistribute">Redistribuir sem registro</button>
 </div>
-      <div class="cb-portfolio-note"><b>Distribuir carteira:</b> envia apenas incidências ainda sem atribuição. <b>Redistribuir sem registro:</b> refaz do zero a divisão de todas as incidências elegíveis que ainda não tiveram nenhum registro de contato, preservando os casos já trabalhados.</div>
+      <div class="cb-portfolio-note"><b>Distribuir carteira:</b> envia apenas incidências ainda sem atribuição. <b>Redistribuir sem registro:</b> refaz a divisão das incidências elegíveis sem registro de contato, completando a carteira de quem tem menos casos abertos. Os casos já trabalhados continuam com o analista atual.</div>
     </section>
     <div class="cb-filterbar">
       <div class="cb-filter"><label>ANALISTA</label><select id="cbFilterAnalyst">${callbackFilterOptions(analysts.map(a=>a.name),f.analyst,'Todos os analistas')}</select></div>
