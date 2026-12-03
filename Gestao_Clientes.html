@@ -4243,8 +4243,7 @@ function processCallbackRows(rows,fileName){
   const previousActive=new Map(S.callbackBase.map(r=>[normalizeCallbackKey(r[COLCB.numero]),r]).filter(([k])=>k));
   const current=new Map();
   for(const [key,source] of fullCurrent){
-    const notices=callbackNumber(source[COLCB.avisos]);
-    if(notices!==0&&notices!==1){stats.ignoradosAvisos++;continue}
+    /* Todas as incidências ativas entram (sem filtro por Nº de Avisos). */
     stats.elegiveis++;
     const previous=previousActive.get(key);
     /* Cada arquivo é uma fotografia completa da contingência. Campos
@@ -10865,7 +10864,8 @@ function processCallbackReadyRows(rows,fileName,options={}){
     row.__updatedAt=parseDateVal(callbackReadyValue(row,['Ultima_Aparicao','Data_Atualizacao_Base']))||now;
     const active=status==='ATIVA';
     if(active)activeRows.push(row);
-    if(active&&eligible){eligibleRows.push(row);stats.elegiveis++}else if(active)stats.ignoradosAvisos++;
+    /* Todas as incidências ativas entram na carteira, independente do Nº de Avisos. */
+    if(active){eligibleRows.push(row);stats.elegiveis++}
     const old=S.callbackHistoryBase[key]||{};
     S.callbackHistoryBase[key]={...old,key,row:callbackCleanRow(row),active,
       firstSeen:parseDateVal(callbackReadyValue(row,['Primeira_Aparicao']))||old.firstSeen||row.__importedAt,
@@ -11715,9 +11715,10 @@ function callbackMatchesDuration(row,filter){
   return true;
 }
 function callbackQueueEligible(row){
+  /* Fila: todas as incidências BT ativas com telefone válido
+     (sem filtro de Cli Af Atual). */
   return callbackHasValidPhone(row)
-    && String(row?.__tension||'').trim().toUpperCase()==='BT'
-    && Number(row?.__cliAfAtual)===1;
+    && String(row?.__tension||'').trim().toUpperCase()==='BT';
 }
 
 function getFilteredCallback(){
