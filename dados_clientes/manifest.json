@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-03T09:11:58",
+  "gerado_em": "2026-12-03T09:31:12",
   "versao": 12,
   "arquivos": {
     "callback": {
@@ -19,9 +19,9 @@
     "reincidencia_principal": {
       "arquivo": "reincidencia_principal.json.gz",
       "linhas": 282571,
-      "tamanho_bytes": 28738690,
+      "tamanho_bytes": 28738691,
       "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Bases_Finais\\Base_Final_Incidencia.parquet",
-      "fonte_modificada_em": "2026-12-03T08:46:14",
+      "fonte_modificada_em": "2026-12-03T09:31:43",
       "linhas_origem": 282571,
       "linhas_publicadas": 282571,
       "clientes_oficiais": 3734,
@@ -31,9 +31,9 @@
     "reincidencia_oficial": {
       "arquivo": "reincidencia_oficial.json.gz",
       "linhas": 5363,
-      "tamanho_bytes": 602489,
+      "tamanho_bytes": 602487,
       "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\BUSCA EXECUÇÃO\\plataforma_dados\\Base_Reincidencia_Plataforma.xlsx",
-      "fonte_modificada_em": "2026-12-03T08:56:37",
+      "fonte_modificada_em": "2026-12-03T09:31:02",
       "vinculadas_principal": 5363,
       "sem_vinculo_principal": 0,
       "modo": "oficial_enriquecida"
