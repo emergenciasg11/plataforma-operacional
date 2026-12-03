@@ -2906,6 +2906,7 @@ async function tentarRestaurarDoLocal(){
     const salvoCallbackOperacao=await idbLoad('callbackContatos');
     if(salvoCallbackOperacao){
       S.callbackContacts=salvoCallbackOperacao.contacts||{};
+      purgeCallbackSystemStatusContacts();
       S.callbackAnalysts=Array.isArray(salvoCallbackOperacao.analysts)?salvoCallbackOperacao.analysts:[];
       S.callbackAssignments=salvoCallbackOperacao.assignments||{};
       S.callbackLastDistribution=parseDateVal(salvoCallbackOperacao.lastDistribution)||salvoCallbackOperacao.lastDistribution||null;
@@ -10821,7 +10822,27 @@ function callbackReadyBool(value){
   return value===true||value===1||s==='TRUE'||s==='VERDADEIRO'||s==='SIM'||s==='1';
 }
 
+const CALLBACK_SYSTEM_STATUS_KEYS=['SEMCALLBACK','SEMCALLBACKREGISTRADO','SEMREGISTRO','PENDENTE','PRODUTIVO','IMPRODUTIVO'];
+/* Remove "registros" que foram criados apenas a partir do status do sistema
+   de origem (ex.: "Improdutivo"), sem nenhum dado de contato real. Eles
+   bloqueavam a redistribuição, pois a incidência parecia já trabalhada. */
+function purgeCallbackSystemStatusContacts(){
+  let removed=0;
+  for(const [key,items] of Object.entries(S.callbackContacts||{})){
+    const kept=(items||[]).filter(item=>{
+      const fake=item&&item.importedFromReadyBase===true&&!item.__eventoId&&
+        !String(item.analyst||'').trim()&&!String(item.answered||'').trim()&&
+        !String(item.contactType||'').trim()&&!String(item.notes||'').trim()&&
+        CALLBACK_SYSTEM_STATUS_KEYS.includes(normalizeHeaderKey(item.situation||''));
+      if(fake)removed++;
+      return !fake;
+    });
+    if(kept.length)S.callbackContacts[key]=kept;else delete S.callbackContacts[key];
+  }
+  return removed;
+}
 function processCallbackReadyRows(rows,fileName,options={}){
+  purgeCallbackSystemStatusContacts();
   normalizeCallbackRows(rows);
   const now=new Date(),activeRows=[],eligibleRows=[];
   const stats={totalLido:rows.length,elegiveis:0,novos:0,atualizados:0,encerrados:0,duplicados:0,ignoradosAvisos:0,semNumero:0,novosCallback:0,atualizadosCallback:0};
@@ -10861,6 +10882,9 @@ function processCallbackReadyRows(rows,fileName,options={}){
     // conteúdo operacional real. Data isolada, "Sem callback" ou ausência
     // de responsável não pode gerar um novo registro e nunca pode se
     // sobrepor a um apontamento manual/Supabase já existente.
+    // "Produtivo"/"Improdutivo" vem da coluna Callback do sistema de origem
+    // (Tabela Incidência Modal) e NÃO é um contato feito pela equipe. Sem
+    // analista/atendeu/tipo/comentário, não conta como registro.
     const normalizedSituation=normalizeHeaderKey(situation);
     const importedHasRealCallback=
       !!analyst ||
@@ -10869,7 +10893,7 @@ function processCallbackReadyRows(rows,fileName,options={}){
       !!notes ||
       (
         !!situation &&
-        !['SEMCALLBACK','SEMCALLBACKREGISTRADO','SEMREGISTRO','PENDENTE'].includes(normalizedSituation)
+        !CALLBACK_SYSTEM_STATUS_KEYS.includes(normalizedSituation)
       );
 
     if(analyst)S.callbackAssignments[key]=analyst;
