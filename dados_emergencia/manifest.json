@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-04T15:11:32",
+  "gerado_em": "2026-12-04T15:19:39",
   "versao": 1,
   "callback_disponivel": true,
   "callback": {
@@ -31,9 +31,9 @@
   "arquivos": {
     "incidents": {
       "arquivo": "incidents.json.gz",
-      "linhas": 288024,
-      "tamanho_bytes": 31218056,
-      "modificado_em": "2026-12-04T13:39:36"
+      "linhas": 288167,
+      "tamanho_bytes": 31235700,
+      "modificado_em": "2026-12-04T15:19:24"
     },
     "tma": {
       "arquivo": "tma.json.gz",
