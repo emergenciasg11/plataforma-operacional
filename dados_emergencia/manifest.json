@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-04T22:48:49",
+  "gerado_em": "2026-12-04T22:52:05",
   "versao": 1,
   "callback_disponivel": true,
   "callback": {
     "dataset": "callback_operview",
-    "gerado_em": "2026-12-04T22:41:54",
+    "gerado_em": "2026-12-04T22:50:51",
     "arquivo_publico": "callback.json.gz",
     "linhas": 2557,
     "colunas": [
@@ -22,30 +22,30 @@
       "Observação",
       "NúmeroAviso"
     ],
-    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 02-12-2026 até 04-12-2026_2026-12-04_22-41-51.xlsx",
-    "fonte_nome": "Exportar Ligações Callback - 02-12-2026 até 04-12-2026_2026-12-04_22-41-51.xlsx",
-    "fonte_modificada_em": "2026-12-04T22:41:51",
-    "fonte_sha256": "f9ef836b87687430b6a097a922bc4dd95dcc35e0a59bd1d60947db18b000d1a5",
-    "tamanho_publico_bytes": 146384
+    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 02-12-2026 até 04-12-2026_2026-12-04_22-50-44.xlsx",
+    "fonte_nome": "Exportar Ligações Callback - 02-12-2026 até 04-12-2026_2026-12-04_22-50-44.xlsx",
+    "fonte_modificada_em": "2026-12-04T22:50:45",
+    "fonte_sha256": "ee1594566c70a20f99acc243a60f454f16a07d44e2874f382e6ac4ea99093405",
+    "tamanho_publico_bytes": 146460
   },
   "arquivos": {
     "incidents": {
       "arquivo": "incidents.json.gz",
-      "linhas": 288513,
-      "tamanho_bytes": 31279131,
+      "linhas": 288535,
+      "tamanho_bytes": 31283069,
       "modificado_em": "2026-12-04T22:49:09"
     },
     "tma": {
       "arquivo": "tma.json.gz",
       "linhas": 104336,
-      "tamanho_bytes": 5788768,
+      "tamanho_bytes": 5788772,
       "modificado_em": "2026-12-04T22:48:46"
     },
     "modal": {
       "arquivo": "modal.json.gz",
-      "linhas": 531,
-      "tamanho_bytes": 37004,
-      "modificado_em": "2026-12-04T22:50:58"
+      "linhas": 532,
+      "tamanho_bytes": 37063,
+      "modificado_em": "2026-12-04T22:53:44"
     }
   }
 }
