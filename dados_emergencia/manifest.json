@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-05T03:42:03",
+  "gerado_em": "2026-12-05T03:48:44",
   "versao": 1,
   "callback_disponivel": true,
   "callback": {
     "dataset": "callback_operview",
-    "gerado_em": "2026-12-05T03:42:03",
+    "gerado_em": "2026-12-05T03:47:03",
     "arquivo_publico": "callback.json.gz",
     "linhas": 2325,
     "colunas": [
@@ -22,30 +22,30 @@
       "Observação",
       "NúmeroAviso"
     ],
-    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 03-12-2026 até 05-12-2026_2026-12-05_03-41-59.xlsx",
-    "fonte_nome": "Exportar Ligações Callback - 03-12-2026 até 05-12-2026_2026-12-05_03-41-59.xlsx",
-    "fonte_modificada_em": "2026-12-05T03:42:00",
-    "fonte_sha256": "3ea8696f34140876694a5f1a346719630c95ad54c11ace1495548b29150aca21",
+    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 03-12-2026 até 05-12-2026_2026-12-05_03-46-58.xlsx",
+    "fonte_nome": "Exportar Ligações Callback - 03-12-2026 até 05-12-2026_2026-12-05_03-46-58.xlsx",
+    "fonte_modificada_em": "2026-12-05T03:46:59",
+    "fonte_sha256": "637cc114efebbea252e4e5ac49adcb69346a2e78555f33872d297f29f9d69210",
     "tamanho_publico_bytes": 130582
   },
   "arquivos": {
     "incidents": {
       "arquivo": "incidents.json.gz",
       "linhas": 288539,
-      "tamanho_bytes": 31285312,
-      "modificado_em": "2026-12-05T02:49:09"
+      "tamanho_bytes": 31285309,
+      "modificado_em": "2026-12-05T03:49:05"
     },
     "tma": {
       "arquivo": "tma.json.gz",
-      "linhas": 104396,
-      "tamanho_bytes": 5793042,
-      "modificado_em": "2026-12-05T02:48:47"
+      "linhas": 104407,
+      "tamanho_bytes": 5794011,
+      "modificado_em": "2026-12-05T03:48:41"
     },
     "modal": {
       "arquivo": "modal.json.gz",
-      "linhas": 533,
-      "tamanho_bytes": 35426,
-      "modificado_em": "2026-12-05T02:50:49"
+      "linhas": 527,
+      "tamanho_bytes": 35042,
+      "modificado_em": "2026-12-05T03:50:47"
     }
   }
 }
