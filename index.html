@@ -1255,11 +1255,8 @@
 
     // A versão da plataforma que está aberta agora (se a página veio
     // do cache, isso detecta já na primeira verificação).
-    const versoesConhecidas = {
-      'index.html': new Date(
-        document.lastModified
-      ).toUTCString()
-    };
+    // A primeira verificação só guarda a versão de referência.
+    const versoesConhecidas = {};
 
     async function versaoNoServidor(arquivo) {
       const resposta = await fetch(
@@ -1271,10 +1268,15 @@
         return null;
       }
 
-      return (
-        resposta.headers.get('last-modified') ||
-        resposta.headers.get('etag')
-      );
+      // VERSAO_POR_TAMANHO_V1: no GitHub Pages a ETag é "momento-tamanho" e o
+      // Last-Modified muda a cada envio de dados (várias vezes por hora), mesmo
+      // sem mudança no arquivo. Por isso compara só o tamanho do arquivo.
+      const etag = resposta.headers.get('etag') || '';
+      const tamanho = etag.match(/-([0-9a-f]+)"?$/i);
+      if (tamanho) {
+        return 'tam:' + tamanho[1];
+      }
+      return resposta.headers.get('content-length');
     }
 
     async function mudou(arquivo) {
