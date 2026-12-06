@@ -1,6 +1,6 @@
 {
   "dataset": "callback_operview",
-  "gerado_em": "2026-12-06T20:53:37",
+  "gerado_em": "2026-12-06T20:57:56",
   "arquivo_publico": "callback.json.gz",
   "linhas": 3876,
   "colunas": [
@@ -18,9 +18,9 @@
     "Observação",
     "NúmeroAviso"
   ],
-  "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 04-12-2026 até 06-12-2026_2026-12-06_20-53-33.xlsx",
-  "fonte_nome": "Exportar Ligações Callback - 04-12-2026 até 06-12-2026_2026-12-06_20-53-33.xlsx",
-  "fonte_modificada_em": "2026-12-06T20:53:34",
-  "fonte_sha256": "24d3772aeaef3dfdc886b2c807d55bc830338250d960edeb3c4201cab0afec39",
-  "tamanho_publico_bytes": 198920
+  "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 04-12-2026 até 06-12-2026_2026-12-06_20-57-52.xlsx",
+  "fonte_nome": "Exportar Ligações Callback - 04-12-2026 até 06-12-2026_2026-12-06_20-57-52.xlsx",
+  "fonte_modificada_em": "2026-12-06T20:57:53",
+  "fonte_sha256": "7a2749b373b0ac41c5d1029227e23ae2bec8612ca71f729b4de85ee7f03c9236",
+  "tamanho_publico_bytes": 199203
 }
