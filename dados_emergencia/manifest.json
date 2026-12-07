@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2026-12-07T19:42:42",
+  "gerado_em": "2026-12-07T20:23:11",
   "versao": 1,
   "callback_disponivel": true,
   "callback": {
     "dataset": "callback_operview",
-    "gerado_em": "2026-12-07T19:10:50",
+    "gerado_em": "2026-12-07T20:20:30",
     "arquivo_publico": "callback.json.gz",
-    "linhas": 3537,
+    "linhas": 3582,
     "colunas": [
       "Número",
       "Data Ligação",
@@ -22,18 +22,18 @@
       "Observação",
       "NúmeroAviso"
     ],
-    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 05-12-2026 até 07-12-2026_2026-12-07_19-10-45.xlsx",
-    "fonte_nome": "Exportar Ligações Callback - 05-12-2026 até 07-12-2026_2026-12-07_19-10-45.xlsx",
-    "fonte_modificada_em": "2026-12-07T19:10:45",
-    "fonte_sha256": "51d6ddb9c49b224f4a9b05ac7c657a5a248d8345e86c032eee20eb99b7f0d655",
-    "tamanho_publico_bytes": 173430
+    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 05-12-2026 até 07-12-2026_2026-12-07_20-20-24.xlsx",
+    "fonte_nome": "Exportar Ligações Callback - 05-12-2026 até 07-12-2026_2026-12-07_20-20-24.xlsx",
+    "fonte_modificada_em": "2026-12-07T20:20:25",
+    "fonte_sha256": "d8a29f6a9a0ca8097f24bcc00a06c4802418eb075a58c910ffc859a6035aab4b",
+    "tamanho_publico_bytes": 175393
   },
   "arquivos": {
     "incidents": {
       "arquivo": "incidents.json.gz",
-      "linhas": 291949,
-      "tamanho_bytes": 31661365,
-      "modificado_em": "2026-12-07T19:23:05"
+      "linhas": 291975,
+      "tamanho_bytes": 31664143,
+      "modificado_em": "2026-12-07T20:23:08"
     },
     "tma": {
       "arquivo": "tma.json.gz",
@@ -43,9 +43,9 @@
     },
     "modal": {
       "arquivo": "modal.json.gz",
-      "linhas": 203,
-      "tamanho_bytes": 14628,
-      "modificado_em": "2026-12-07T19:44:17"
+      "linhas": 210,
+      "tamanho_bytes": 14842,
+      "modificado_em": "2026-12-07T20:25:57"
     }
   }
 }
