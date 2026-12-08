@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2026-12-08T12:23:34",
+  "gerado_em": "2026-12-08T13:12:59",
   "versao": 1,
   "callback_disponivel": true,
   "callback": {
     "dataset": "callback_operview",
-    "gerado_em": "2026-12-08T10:49:25",
+    "gerado_em": "2026-12-08T13:07:57",
     "arquivo_publico": "callback.json.gz",
-    "linhas": 2461,
+    "linhas": 2577,
     "colunas": [
       "Número",
       "Data Ligação",
@@ -22,30 +22,30 @@
       "Observação",
       "NúmeroAviso"
     ],
-    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 06-12-2026 até 08-12-2026_2026-12-08_10-48-19.xlsx",
-    "fonte_nome": "Exportar Ligações Callback - 06-12-2026 até 08-12-2026_2026-12-08_10-48-19.xlsx",
-    "fonte_modificada_em": "2026-12-08T10:48:21",
-    "fonte_sha256": "702d396ec5045a0cebe978d067adbc22d4bbbfa81d1b18e7ac5d3b964ff23612",
-    "tamanho_publico_bytes": 116698
+    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 06-12-2026 até 08-12-2026_2026-12-08_13-05-04.xlsx",
+    "fonte_nome": "Exportar Ligações Callback - 06-12-2026 até 08-12-2026_2026-12-08_13-05-04.xlsx",
+    "fonte_modificada_em": "2026-12-08T13:05:12",
+    "fonte_sha256": "bdad42b4e03d0a94209e1742dcd20163a09f062c474ac9313e08a550a3e3c9bc",
+    "tamanho_publico_bytes": 122139
   },
   "arquivos": {
     "incidents": {
       "arquivo": "incidents.json.gz",
-      "linhas": 292538,
-      "tamanho_bytes": 31725389,
-      "modificado_em": "2026-12-08T12:15:41"
+      "linhas": 292581,
+      "tamanho_bytes": 31731947,
+      "modificado_em": "2026-12-08T13:12:49"
     },
     "tma": {
       "arquivo": "tma.json.gz",
-      "linhas": 105462,
-      "tamanho_bytes": 5854871,
-      "modificado_em": "2026-12-08T12:16:06"
+      "linhas": 105488,
+      "tamanho_bytes": 5856349,
+      "modificado_em": "2026-12-08T13:15:23"
     },
     "modal": {
       "arquivo": "modal.json.gz",
-      "linhas": 159,
-      "tamanho_bytes": 13115,
-      "modificado_em": "2026-12-08T12:26:51"
+      "linhas": 158,
+      "tamanho_bytes": 12836,
+      "modificado_em": "2026-12-08T13:21:18"
     }
   }
 }
