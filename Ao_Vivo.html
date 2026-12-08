@@ -120,7 +120,6 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans','Sego
 .tl-outer:fullscreen .tl-rlabel{font-size:clamp(20px, calc(var(--tl-row-h,38px) * 0.50), 34px);font-weight:850;padding-right:18px;letter-spacing:.015em;line-height:.95;}
 .tl-outer:fullscreen .tl-bar.tl-alertbar .tl-blbl{font-size:clamp(11px, calc(var(--tl-row-h,38px) * 0.24), 16px);font-weight:700;padding:0 4px;line-height:1;}
 </style>
-  <script src="supabase_config.js"></script>
 </head>
 <body>
 <div class="hd">
@@ -174,8 +173,8 @@ function tlAtualizarRodape(meta){
   if(!foot)return;
   if(!meta){foot.textContent='Dados operacionais indisponíveis.';return;}
 
-  const dtSup=meta.supabaseAtualizadoEm?new Date(meta.supabaseAtualizadoEm):null;
-  const atualizado=dtSup&&!Number.isNaN(dtSup.getTime())?dtSup.toLocaleString('pt-BR'):'—';
+  const dtBase=meta.snapshotAt?new Date(meta.snapshotAt):null;
+  const atualizado=dtBase&&!Number.isNaN(dtBase.getTime())?dtBase.toLocaleString('pt-BR'):'—';
 
   const dtGer=meta.generatedAt?new Date(meta.generatedAt):null;
   const gerado=dtGer&&!Number.isNaN(dtGer.getTime())?dtGer.toLocaleString('pt-BR'):'—';
@@ -183,9 +182,9 @@ function tlAtualizarRodape(meta){
   const src=meta.sources||{};
   const st=meta.stats||{};
 
-  foot.textContent='Supabase atualizado em '+atualizado+
+  foot.textContent='Posição dos dados '+atualizado+
     ' · Gerado em '+gerado+
-    ' · Origem: '+(meta.supabaseOrigem||'—')+
+    ' · Origem: '+(meta.origem||'Arquivo operacional')+
     ' · Painel: '+(src.painel||'—')+
     ' · Deslocamentos: '+(src.deslocamentos||'—')+
     ' · Resultado E-Order: '+(src.resultado||'—')+
@@ -193,68 +192,34 @@ function tlAtualizarRodape(meta){
     ' · Improdutivos: '+(st.reparosImprodutivos??'—');
 }
 
-const AO_VIVO_SUPABASE_URL=window.SUPABASE_CONFIG?.url||'';
-const AO_VIVO_SUPABASE_KEY=window.SUPABASE_CONFIG?.publishableKey||'';
-if(!AO_VIVO_SUPABASE_URL||!AO_VIVO_SUPABASE_KEY){
-  console.error('Configuração do Supabase não encontrada. Verifique supabase_config.js');
-}
-let AO_VIVO_CARGA_ID='';
+// O arquivo é gerado pela automação local, no mesmo diretório do painel.
+const AO_VIVO_JSON_URL=new URL('dados_ao_vivo.json',window.location.href).href;
 let AO_VIVO_VERSAO='';
 let AO_VIVO_ATUALIZANDO=false;
-const tlVersaoCarga=reg=>JSON.stringify([reg?.carga_id??null,reg?.atualizado_em??null]);
-
-async function tlConsultarVersao(){
-  const url=AO_VIVO_SUPABASE_URL+
-    '/rest/v1/ao_vivo_operacional?select=carga_id,atualizado_em&id=eq.atual&limit=1';
-  const resp=await fetch(url,{cache:'no-store',headers:{'apikey':AO_VIVO_SUPABASE_KEY}});
-  if(!resp.ok)throw new Error('HTTP '+resp.status+' ao consultar versão do Ao Vivo');
-  const rows=await resp.json();
-  if(!Array.isArray(rows)||!rows.length)throw new Error('Supabase ainda sem carga ativa do Ao Vivo.');
-  return tlVersaoCarga(rows[0]);
-}
 
 async function tlCarregarDados(){
-  const url=AO_VIVO_SUPABASE_URL+
-    '/rest/v1/ao_vivo_operacional?select=carga_id,origem,dados,atualizado_em&id=eq.atual&limit=1';
-
-  const resp=await fetch(url,{
-    cache:'no-store',
-    headers:{
-      'apikey':AO_VIVO_SUPABASE_KEY,}
-  });
-
-  if(!resp.ok)throw new Error('HTTP '+resp.status+' ao carregar Ao Vivo do Supabase');
-
-  const rows=await resp.json();
-  if(!Array.isArray(rows)||!rows.length)throw new Error('Supabase ainda sem carga ativa do Ao Vivo.');
-
-  const reg=rows[0];
-  const payload=reg?.dados;
-
+  // Revalida com ETag/Last-Modified quando o servidor oferecer suporte.
+  const resp=await fetch(AO_VIVO_JSON_URL,{cache:'no-cache'});
+  if(!resp.ok)throw new Error('HTTP '+resp.status+' ao carregar dados_ao_vivo.json');
+  const raw=await resp.text();
+  if(raw===AO_VIVO_VERSAO&&TL_META)return false;
+  const payload=JSON.parse(raw.replace(/^\uFEFF/,''));
   if(!payload||!Array.isArray(payload.records))
-    throw new Error('Payload Supabase inválido: campo records não encontrado.');
-
-  AO_VIVO_CARGA_ID=String(reg.carga_id||reg.atualizado_em||'');
-  AO_VIVO_VERSAO=tlVersaoCarga(reg);
-  TL_META={
-    ...payload,
-    supabaseAtualizadoEm:reg.atualizado_em||null,
-    supabaseOrigem:reg.origem||null,
-    supabaseCargaId:AO_VIVO_CARGA_ID
-  };
-
-  TL_DATA=payload.records;
-
+    throw new Error('Arquivo inválido: campo records não encontrado.');
+  const nextMeta={...payload};
+  let nextBase=TL_BASE_MS;
   if(payload.baseDate){
     const d=new Date(payload.baseDate+'T00:00:00');
-    if(!Number.isNaN(d.getTime()))TL_BASE_MS=d.getTime();
+    if(!Number.isNaN(d.getTime()))nextBase=d.getTime();
   }
-
+  TL_META=nextMeta;
+  TL_DATA=payload.records;
+  TL_BASE_MS=nextBase;
   if(payload.limits&&typeof payload.limits==='object')TL_LIM=payload.limits;
   if(Number.isFinite(Number(payload.gapMax)))TL_GAP_MAX=Number(payload.gapMax);
-
+  AO_VIVO_VERSAO=raw;
   tlAtualizarRodape(TL_META);
-  return TL_META;
+  return true;
 }
 
 const TL_COLOR={'Plataforma':'#000000','Deslocamento':'#4E79A7','Reparo':'#59A14F',
@@ -694,18 +659,15 @@ async function tlAtualizarAutomaticamente(){
   if(AO_VIVO_ATUALIZANDO||document.hidden)return;
   AO_VIVO_ATUALIZANDO=true;
   try{
-    const versaoAntes=AO_VIVO_VERSAO;
-    const versaoRemota=await tlConsultarVersao();
-    if(!versaoAntes||versaoRemota!==versaoAntes){
-      await tlCarregarDados();
-      if(AO_VIVO_VERSAO!==versaoAntes){
-        tlInit(Boolean(versaoAntes));
-        console.info('[Ao Vivo Supabase] nova carga aplicada:',AO_VIVO_CARGA_ID);
-      }
+    const alterado=await tlCarregarDados();
+    if(alterado||!TL_INITIALIZED){
+      tlInit(TL_INITIALIZED);
+      console.info('[Ao Vivo] nova carga do arquivo aplicada.');
     }
     tlChecarAtraso();
   }catch(err){
-    console.warn('Atualização automática do Ao Vivo via Supabase falhou; mantendo última carga válida:',err);
+    console.warn('Atualização do Ao Vivo falhou; mantendo última carga válida:',err);
+    tlChecarAtraso();
   }finally{
     AO_VIVO_ATUALIZANDO=false;
   }
