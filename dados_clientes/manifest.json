@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T19:14:40",
+  "gerado_em": "2026-12-08T19:52:19",
   "versao": 12,
   "arquivos": {
     "callback": {
@@ -18,22 +18,22 @@
     },
     "reincidencia_principal": {
       "arquivo": "reincidencia_principal.json.gz",
-      "linhas": 292752,
-      "tamanho_bytes": 29634582,
+      "linhas": 292799,
+      "tamanho_bytes": 29638462,
       "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Bases_Finais\\Base_Final_Incidencia.parquet",
-      "fonte_modificada_em": "2026-12-08T18:30:02",
-      "linhas_origem": 292752,
-      "linhas_publicadas": 292752,
+      "fonte_modificada_em": "2026-12-08T19:27:52",
+      "linhas_origem": 292799,
+      "linhas_publicadas": 292799,
       "clientes_oficiais": 3734,
       "modo": "universo_completo_denominador",
-      "denominador_elegivel": 123662
+      "denominador_elegivel": 123674
     },
     "reincidencia_oficial": {
       "arquivo": "reincidencia_oficial.json.gz",
       "linhas": 5391,
-      "tamanho_bytes": 606618,
+      "tamanho_bytes": 606616,
       "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\BUSCA EXECUÇÃO\\plataforma_dados\\Base_Reincidencia_Plataforma.xlsx",
-      "fonte_modificada_em": "2026-12-08T18:51:06",
+      "fonte_modificada_em": "2026-12-08T19:51:47",
       "vinculadas_principal": 5391,
       "sem_vinculo_principal": 0,
       "modo": "oficial_enriquecida"
@@ -41,19 +41,19 @@
     "analise_grupo_causa": {
       "arquivo": "analise_grupo_causa.json.gz",
       "linhas": 29100,
-      "tamanho_bytes": 2341976,
+      "tamanho_bytes": 2341914,
       "metodologia": "grupo_causa_contextual_v4_consulta_incidencia_mestre",
       "fonte_mestre": "Base_Final_Incidencia / Consulta Incidência",
       "janela_reincidencia_dias": 30,
-      "linhas_consulta_total": 292752,
-      "linhas_consulta_elegiveis": 120436,
+      "linhas_consulta_total": 292799,
+      "linhas_consulta_elegiveis": 120446,
       "duplicidades_numero_removidas": 0,
-      "origens_identificadas": 91336,
-      "ciclos_identificados": 91336,
+      "origens_identificadas": 91346,
+      "ciclos_identificados": 91346,
       "linhas_antiga": 29100,
-      "linhas_nova": 9912,
+      "linhas_nova": 9913,
       "clientes_antiga": 14121,
-      "clientes_nova": 5426,
+      "clientes_nova": 5427,
       "referencia_base_reincidencia_oficial": 5391,
       "diferenca_antiga_vs_oficial": 23709,
       "ambiguas_sem_contexto": 111,
@@ -79,7 +79,7 @@
       "execucao_fora_janela_30d": 0,
       "reincidencias_ramal": 2338,
       "reincidencias_medidor": 2250,
-      "reincidencias_vegetacao": 569,
+      "reincidencias_vegetacao": 570,
       "reincidencias_animais": 11
     }
   },
