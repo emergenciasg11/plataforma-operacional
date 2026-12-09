@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-09T03:51:24",
+  "gerado_em": "2026-12-09T04:06:43",
   "versao": 1,
   "callback_disponivel": true,
   "callback": {
     "dataset": "callback_operview",
-    "gerado_em": "2026-12-09T03:51:24",
+    "gerado_em": "2026-12-09T04:05:12",
     "arquivo_publico": "callback.json.gz",
     "linhas": 1636,
     "colunas": [
@@ -22,30 +22,30 @@
       "Observação",
       "NúmeroAviso"
     ],
-    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 07-12-2026 até 09-12-2026_2026-12-09_03-51-17.xlsx",
-    "fonte_nome": "Exportar Ligações Callback - 07-12-2026 até 09-12-2026_2026-12-09_03-51-17.xlsx",
-    "fonte_modificada_em": "2026-12-09T03:51:18",
-    "fonte_sha256": "542dcfe74f7f53130a87988d961a4c248cfd3c55dd23d047ee18776b18760af6",
-    "tamanho_publico_bytes": 82318
+    "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Callback\\Exportar Ligações Callback - 07-12-2026 até 09-12-2026_2026-12-09_04-05-07.xlsx",
+    "fonte_nome": "Exportar Ligações Callback - 07-12-2026 até 09-12-2026_2026-12-09_04-05-07.xlsx",
+    "fonte_modificada_em": "2026-12-09T04:05:07",
+    "fonte_sha256": "d9812193ae1478428c55285b907272f0fac5ec6b3da6544d179a68d9d19d7b75",
+    "tamanho_publico_bytes": 82245
   },
   "arquivos": {
     "incidents": {
       "arquivo": "incidents.json.gz",
       "linhas": 292968,
-      "tamanho_bytes": 31782404,
+      "tamanho_bytes": 31782410,
       "modificado_em": "2026-12-09T03:27:51"
     },
     "tma": {
       "arquivo": "tma.json.gz",
-      "linhas": 105666,
-      "tamanho_bytes": 5866347,
-      "modificado_em": "2026-12-09T03:06:36"
+      "linhas": 105676,
+      "tamanho_bytes": 5866722,
+      "modificado_em": "2026-12-09T04:06:40"
     },
     "modal": {
       "arquivo": "modal.json.gz",
-      "linhas": 123,
-      "tamanho_bytes": 9791,
-      "modificado_em": "2026-12-09T03:27:57"
+      "linhas": 114,
+      "tamanho_bytes": 9071,
+      "modificado_em": "2026-12-09T04:09:57"
     }
   }
 }
