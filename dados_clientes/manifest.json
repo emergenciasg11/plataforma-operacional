@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-12T07:39:15",
+  "gerado_em": "2026-12-12T08:19:40",
   "versao": 12,
   "arquivos": {
     "callback": {
@@ -21,7 +21,7 @@
       "linhas": 294677,
       "tamanho_bytes": 29860883,
       "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\download geonline\\downloads\\Bases_Finais\\Base_Final_Incidencia.parquet",
-      "fonte_modificada_em": "2026-12-12T07:15:54",
+      "fonte_modificada_em": "2026-12-12T08:21:44",
       "linhas_origem": 294677,
       "linhas_publicadas": 294677,
       "clientes_oficiais": 3734,
@@ -31,9 +31,9 @@
     "reincidencia_oficial": {
       "arquivo": "reincidencia_oficial.json.gz",
       "linhas": 5437,
-      "tamanho_bytes": 611670,
+      "tamanho_bytes": 611673,
       "fonte": "C:\\emergencia\\Plataforma_Operacional\\runtime\\BUSCA EXECUÇÃO\\plataforma_dados\\Base_Reincidencia_Plataforma.xlsx",
-      "fonte_modificada_em": "2026-12-12T07:19:43",
+      "fonte_modificada_em": "2026-12-12T08:19:28",
       "vinculadas_principal": 5437,
       "sem_vinculo_principal": 0,
       "modo": "oficial_enriquecida"
@@ -41,7 +41,7 @@
     "analise_grupo_causa": {
       "arquivo": "analise_grupo_causa.json.gz",
       "linhas": 29362,
-      "tamanho_bytes": 2369523,
+      "tamanho_bytes": 2369524,
       "metodologia": "grupo_causa_contextual_v4_consulta_incidencia_mestre",
       "fonte_mestre": "Base_Final_Incidencia / Consulta Incidência",
       "janela_reincidencia_dias": 30,
