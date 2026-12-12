@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-12T00:08:36",
+  "gerado_em": "2026-12-12T00:14:30",
   "versao": 1,
   "callback_disponivel": true,
   "callback": {
@@ -31,21 +31,21 @@
   "arquivos": {
     "incidents": {
       "arquivo": "incidents.json.gz",
-      "linhas": 294595,
-      "tamanho_bytes": 31975461,
-      "modificado_em": "2026-12-11T23:14:17"
+      "linhas": 294609,
+      "tamanho_bytes": 31978015,
+      "modificado_em": "2026-12-12T00:14:26"
     },
     "tma": {
       "arquivo": "tma.json.gz",
       "linhas": 106426,
-      "tamanho_bytes": 5909940,
+      "tamanho_bytes": 5909939,
       "modificado_em": "2026-12-12T00:08:33"
     },
     "modal": {
       "arquivo": "modal.json.gz",
-      "linhas": 77,
-      "tamanho_bytes": 5377,
-      "modificado_em": "2026-12-12T00:10:42"
+      "linhas": 73,
+      "tamanho_bytes": 5330,
+      "modificado_em": "2026-12-12T00:15:30"
     }
   }
 }
