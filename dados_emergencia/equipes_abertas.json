@@ -1,6 +1,6 @@
 {
-  "total_equipes_abertas": 20,
-  "atualizado_em": "2026-12-17T22:12:19",
+  "total_equipes_abertas": 22,
+  "atualizado_em": "2026-12-17T22:32:23",
   "fonte": "OperView - Grid_Jornadas_Equipes.xlsx",
   "polo": "SÃO GONÇALO",
   "regra": "Sucursal SAO GONCALO + Setor OPERACAO + sem Fim (jornada aberta)"
